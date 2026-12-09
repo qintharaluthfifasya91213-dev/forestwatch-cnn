@@ -1,0 +1,1 @@
+Simpan checkpoint asli `model_cnn_kebakaran_terbaik.keras` dari runtime pelatihan di folder ini. Tidak ada bobot terlatih di notebook yang diberikan. Jangan menggunakan model random sebagai pengganti.
