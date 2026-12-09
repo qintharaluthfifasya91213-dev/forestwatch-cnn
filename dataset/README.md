@@ -1,0 +1,1 @@
+`distribusi.csv` berisi jumlah aktual yang diekstrak dari notebook, bukan gambar mentah. Dataset penuh dapat diekspor melalui scripts/ekspor_runtime.py (opsi EXPORT_DATASET). Simpan arsip dataset secara lokal, jangan unggah ke repo publik tanpa izin/lisensi.

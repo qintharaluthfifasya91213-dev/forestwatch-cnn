@@ -1,0 +1,4 @@
+kelas,train,validation,test,total,sumber
+Aman,1767,379,379,2525,HuggingFace_Normal
+Terbakar/Api,3745,802,803,5350,Roboflow_Api
+Asap,3556,762,762,5080,Roboflow_Asap
