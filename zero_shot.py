@@ -13,24 +13,31 @@ import numpy as np
 
 MODEL_ID = 'openai/clip-vit-base-patch32'
 
-# Beberapa deskripsi per kelas; skor tiap kelas = jumlah skor deskripsinya.
+# Deskripsi positif per kelas. Hindari kalimat negasi ("tanpa api"), karena
+# CLIP justru menangkap kata "fire"/"smoke" di dalamnya.
 PROMPTS = {
     'Aman': [
-        'a photo of a green healthy forest',
-        'a photo of trees and nature with clear sky',
-        'a photo of a forest landscape without fire or smoke',
+        'a photo of a lush green forest under a clear blue sky',
+        'a photo of a calm sunny forest with bright green trees',
+        'a photo of a peaceful green jungle on a clear day',
+        'a photo of a green hillside covered with healthy trees',
     ],
     'Terbakar/Api': [
-        'a photo of a forest fire with flames',
-        'a photo of burning trees and fire',
-        'a photo of a wildfire with orange flames',
+        'a photo of a forest fire with orange flames',
+        'a photo of flames burning through pine trees',
+        'a photo of a wildfire burning a hillside',
+        'a photo of trees on fire with glowing embers',
     ],
     'Asap': [
-        'a photo of thick smoke over a forest',
-        'a photo of smoke rising from the trees',
-        'a photo of hazy sky full of smoke',
+        'a photo of thick smoke covering a forest',
+        'a photo of a smoke plume rising from a wildfire',
+        'a photo of a forest hidden in grey smoky haze',
+        'a photo of dark smoke clouds over trees',
     ],
 }
+
+# Jika gabungan skor Api + Asap mencapai batas ini, hasil tidak boleh "Aman".
+DANGER_THRESHOLD = 0.40
 
 
 def load_classifier():
@@ -48,4 +55,11 @@ def classify(classifier, image, classes):
         raise ValueError('Model tidak menghasilkan skor yang valid.')
     scores = scores / total
     idx = int(scores.argmax())
+    danger = [i for i, c in enumerate(classes) if c != 'Aman']
+    if classes[idx] == 'Aman' and danger and scores[danger].sum() >= DANGER_THRESHOLD:
+        idx = max(danger, key=lambda i: scores[i])
     return classes[idx], float(scores[idx]), scores
+
+
+def danger_score(classes, scores):
+    return float(sum(s for c, s in zip(classes, scores) if c != 'Aman'))
