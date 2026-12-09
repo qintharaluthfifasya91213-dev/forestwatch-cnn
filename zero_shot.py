@@ -3,6 +3,12 @@
 Dipakai selama checkpoint CNN asli (model/model_cnn_kebakaran_terbaik.keras)
 belum tersedia. Ini BUKAN model CNN hasil training proyek.
 """
+import os
+
+# Paksa transformers memakai PyTorch walaupun TensorFlow/Keras 3 terpasang.
+os.environ['USE_TF'] = '0'
+os.environ['USE_TORCH'] = '1'
+
 import numpy as np
 
 MODEL_ID = 'openai/clip-vit-base-patch32'
@@ -29,7 +35,7 @@ PROMPTS = {
 
 def load_classifier():
     from transformers import pipeline
-    return pipeline('zero-shot-image-classification', model=MODEL_ID, device=-1)
+    return pipeline('zero-shot-image-classification', model=MODEL_ID, device=-1, framework='pt')
 
 
 def classify(classifier, image, classes):
