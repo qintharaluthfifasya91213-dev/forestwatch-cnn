@@ -5,7 +5,7 @@ pandas>=2.2,<3
 Pillow>=10,<13
 matplotlib>=3.8,<4
 requests>=2.31
-torch==2.5.1+cpu
+torch==2.7.1+cpu
 transformers>=4.44,<5
 # Setelah checkpoint CNN (model/model_cnn_kebakaran_terbaik.keras) diunggah,
 # tambahkan dua baris berikut agar prediksi memakai CNN hasil training:
